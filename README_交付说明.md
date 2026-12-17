@@ -41,7 +41,7 @@
 1. **S31 要编译，别在 `桌面\热成像\` 下编。** ESP-IDF 6.1 的构建链不支持非 ASCII 路径（会 `cannot read spec file`、ccgen 用 GBK 解码 UTF-8 路径）。本目录里的 `main/` 只是**阅读用副本**；真正能编的工程在：
 
    ```
-   C:\Users\yyn\Desktop\thermal_robot
+   <S31 工程根目录>
    ```
 
    编译命令（在该终端已激活 IDF 环境的前提下）：
@@ -49,7 +49,7 @@
    ```powershell
    $env:IDF_PY_BUILD_JOBS = "3"
    $env:IDF_COMPONENT_MANAGER = "0"
-   idf.py --preview -C "C:\Users\yyn\Desktop\thermal_robot" build
+   idf.py --preview -C "<S31 工程根目录>" build
    ```
 
    已实测通过：`Project build complete`，0 error / 0 warning；`thermal_robot_s31.bin` **551,280 字节**（15:47 修复「NAN 进 JSON」后的大小）。
@@ -70,7 +70,7 @@
 
 `交接说明_给下一个AI.md` 是给「拿到报错要改代码」的场景写的，关键内容：
 
-- **改代码只能改 `C:\Users\yyn\Desktop\thermal_robot`**，本目录下的 `main\` 是归档副本，改它不生效也不能编译。
+- **改代码只能改 `<S31 工程根目录>`**，本目录下的 `main\` 是归档副本，改它不生效也不能编译。
 - 第 4 节列了本轮真实踩过并修掉的 9 个坑，每条都注明「改回更常规的写法会怎样」——包括 SDMMC 头文件、`esp_codec_dev` 的 const、`copy_slot` 的自死锁、以及刚修的 NAN 进 JSON。
 - 第 5 节是接口契约（JSON 字段、温度哨兵、引脚唯一来源、队列满时不阻塞）。
 - 第 6 节是报错速查表，按「配置 / 编译 / 链接 / 运行」四阶段分开。

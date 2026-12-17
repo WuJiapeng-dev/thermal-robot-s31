@@ -2,7 +2,7 @@
 
 ## 2026-11-19 二次补充索引
 
-- 真实工程仍改 `C:\Users\yyn\Desktop\thermal_robot`；本次 23 个修改文件已同步到 `S31-main1\main` 并做 SHA-256 一致性校验。
+- 真实工程仍改 `<S31 工程根目录>`；本次 23 个修改文件已同步到 `S31-main1\main` 并做 SHA-256 一致性校验。
 - S31 新增 `app_time.c/h`；最终构建证据为 `S31-main1\build_logs\s31_build_07.log`。
 - 新增双向 `capture/capture_done` 协议；S31 热点结构新增 `delta_c`，STM32 新增采集序号/实际帧数核对。
 - STM32 字库已有 76 个非空字模；`comm.c` 的 DMA 乒乓重载必须同时写 `CMAR` 和 `CNDTR`，禁止退回只改计数器的版本。
@@ -24,10 +24,10 @@
 
 | 路径 | 性质 | 能否编译 |
 |---|---|---|
-| **`C:\Users\yyn\Desktop\thermal_robot`** | **唯一的真实工程**，`idf.py build` 在这里跑通 | ✅ 能 |
-| `C:\Users\yyn\Desktop\热成像\main\ESP32-S31\` | 归档副本（只读用） | ❌ 不能 |
-| `C:\Users\yyn\Desktop\热成像\main\STM32F103CBT6\` | 归档副本（只读用） | ❌ 不能 |
-| `C:\Users\yyn\Desktop\热成像\源码_01/02_*.md` | 源码汇编文本（阅读用） | ❌ 不能 |
+| **`<S31 工程根目录>`** | **唯一的真实工程**，`idf.py build` 在这里跑通 | ✅ 能 |
+| `<归档目录>\main\ESP32-S31\` | 归档副本（只读用） | ❌ 不能 |
+| `<归档目录>\main\STM32F103CBT6\` | 归档副本（只读用） | ❌ 不能 |
+| `<归档目录>\源码_01/02_*.md` | 源码汇编文本（阅读用） | ❌ 不能 |
 
 **在 `热成像\` 下改任何东西都不会生效**，原因有两条：一是那只是副本，二是 ESP-IDF 6.1 的构建链不支持非 ASCII 路径（会报 `cannot read spec file`、ccgen 用 GBK 解码 UTF-8 路径失败）。
 
@@ -127,10 +127,10 @@ STM32 默认 BIN 在 `firmware\STM32F103CBT6\`，`ENABLE_MOTION_DRIVE=0`。运�
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
-. "C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1"
+. "<ESP-IDF 工具目录>\Microsoft.v6.1.PowerShell_profile.ps1"
 $env:IDF_PY_BUILD_JOBS = "3"
 $env:IDF_COMPONENT_MANAGER = "0"
-idf.py --preview -C "C:\Users\yyn\Desktop\thermal_robot" build
+idf.py --preview -C "<S31 工程根目录>" build
 ```
 
 四条必须有，缺一条就出错：
@@ -348,7 +348,7 @@ S31 侧所有引脚在 `bsp_pinmap.h`，STM32 侧在 `inc/board_config.h`。**�
 |---|---|---|
 | `discards 'const' qualifier` | `-Werror` + esp_codec_dev 形参非 const | 见 4.4，去掉那 4 个结构体上的 `const` |
 | `X undeclared` / `implicit declaration` | v6.1 拆分了组件头 | 先查该符号属于哪个组件，在 `main/CMakeLists.txt` 的 `REQUIRES` 里补组件名 |
-| `too few/many arguments to function` | v6.1 API 签名变化 | 查 `D:\esp\v6.1\esp-idf\components\<组件>\include\` 下的真实声明 |
+| `too few/many arguments to function` | v6.1 API 签名变化 | 查 `<ESP-IDF 根目录>\components\<组件>\include\` 下的真实声明 |
 | `undefined reference to 'xxx'` | 源文件没加进 `SRCS` | `main/CMakeLists.txt` |
 | `region 'xxx' overflowed` | 缓冲/栈超限 | 见 6.3 |
 
@@ -442,7 +442,7 @@ make -C stm32 -j3 BUILD_DIR=build_motion EXTRA_CFLAGS=-DENABLE_MOTION_DRIVE=1
 `S31-main1\main\` 下的是只读源码副本。真源改动后，用这条命令刷一次：
 
 ```bash
-cd "C:/Users/yyn/Desktop"
+cd "<用户目录>/Desktop"
 cp thermal_robot/main/*.c thermal_robot/main/*.h thermal_robot/main/CMakeLists.txt \
    thermal_robot/main/idf_component.yml "S31-main1/main/ESP32-S31/main/"
 cp thermal_robot/CMakeLists.txt thermal_robot/partitions.csv thermal_robot/sdkconfig.defaults \

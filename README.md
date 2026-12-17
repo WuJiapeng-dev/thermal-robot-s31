@@ -1,5 +1,8 @@
 # thermal-robot-s31
 
+> **文档更新（2026-12-17）**：三态实现状态、硬件/接线、目录映射与已知问题见 [docs/STATUS.md](docs/STATUS.md)；本地路径脱敏、文档口径矛盾与板型疑点见 [docs/SECURITY_AND_DOC_NOTES.md](docs/SECURITY_AND_DOC_NOTES.md)。本次只改文档并脱敏日志路径，未移动文件，未改源码/固件。
+
+
 PCB 热诊断机器人的固件与上位显示工程：**ESP32-S31 负责热像采集与热点判定，STM32F103CBT6 负责界面显示与运动控制**。
 
 两块板通过 UART 以 921600 波特率交换 JSON 帧。
@@ -62,7 +65,7 @@ build_logs/               真实编译日志
 
 ```powershell
 # 先激活 IDF 环境
-. "C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1"
+. "<ESP-IDF 工具目录>\Microsoft.v6.1.PowerShell_profile.ps1"
 
 cd main/ESP32-S31
 idf.py --preview set-target esp32s31   # 仅首次；仓库不含 sdkconfig
@@ -81,7 +84,7 @@ idf.py build
 装了 **ESP-IDF 扩展**（本机验证版本 `espressif.esp-idf-extension-2.3.0`）之后：
 
 1. **打开的是工程根** `main/ESP32-S31`（有 `CMakeLists.txt` 的那一层），**不要**打开仓库根目录。
-2. 扩展从 `C:\Espressif\tools\eim_idf.json`（ESP-IDF Installation Manager 的清单）自动发现已装版本；
+2. 扩展从 `<ESP-IDF 工具目录>\eim_idf.json`（ESP-IDF Installation Manager 的清单）自动发现已装版本；
    若底部状态栏没显示版本，按 `Ctrl+Shift+P` → `ESP-IDF: Select Current ESP-IDF Version` 选 `v6.1`。
 3. **芯片型号不是在下拉框里挑出来的**，而是由 `sdkconfig` 的 `CONFIG_IDF_TARGET` 决定。
    新目录第一次要先在 IDF 终端跑一次 `idf.py --preview set-target esp32s31`，之后状态栏就会显示

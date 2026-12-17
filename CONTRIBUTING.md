@@ -16,7 +16,7 @@ cd thermal-robot-s31
 前置：ESP-IDF **v6.1**（不是 v5.x），且 **clone 路径必须纯 ASCII**（不要放在含中文的目录下，IDF 6.1 的构建链会在 `cannot read spec file` 或 GBK 解码处直接失败）。
 
 ```powershell
-. "C:\Espressif\tools\Microsoft.v6.1.PowerShell_profile.ps1"   # 路径按自己机器改
+. "<ESP-IDF 工具目录>\Microsoft.v6.1.PowerShell_profile.ps1"   # 路径按自己机器改
 cd main/ESP32-S31
 $env:IDF_PY_BUILD_JOBS = "3"
 idf.py --preview set-target esp32s31   # 仅首次，仓库不含 sdkconfig，必须做

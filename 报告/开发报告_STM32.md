@@ -19,7 +19,7 @@
 
 生成时间：2026-11-19 15:40；云端构建更新：2026-11-19
 依据：`提示词_02_STM32F103CBT6.md`
-工程目录：`C:\Users\yyn\Desktop\thermal_robot\stm32`（源码 + 建工程清单，不含 `.uvprojx`）
+工程目录：`<S31 工程根目录>\stm32`（源码 + 建工程清单，不含 `.uvprojx`）
 库：STM32F10x SPL V3.5.0（不用 HAL / CubeMX / cJSON）
 
 ---
@@ -41,7 +41,7 @@
 | PATH 里的 ARM GCC | `which arm-none-eabi-gcc` | 无输出（未安装） |
 | Keil MDK | `ls C:/Keil_v5`、`ls C:/Keil`、`ls -d /c/Keil* /d/Keil*` | 全部 `No such file or directory` |
 | ARM 官方工具链 | `ls "C:/Program Files/ARM"`、`ls "C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi"` | 不存在 |
-| 其他程序目录 | `ls "C:/Users/yyn/AppData/Local/Programs"` | 只有 `Common` |
+| 其他程序目录 | `ls "<用户目录>/AppData/Local/Programs"` | 只有 `Common` |
 
 结论：**本机不具备编译 STM32 工程的任何工具链。** 未做任何安装动作（提示词只授权了 S31 侧跑编译，STM32 侧连这个授权都没有）。
 
